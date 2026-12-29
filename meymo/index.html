@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Meymo Kids</title>
+<meta name="claude:search" content="A one-product page for Meymo Kids, selling a soft baby bull keychain toy. Visitors see the photo and price, enter a delivery address, and order by Telegram or Instagram with the message ready. It opens in Uzbek, Russian or English to match the phone, in pink and warm beige around a large toy photo. Similar to a link-in-bio shop page.">
+<meta name="description" content="Buqacha brelok: narxi, yetkazib berish va buyurtma. Мягкий брелок-бычок: цена, доставка и заказ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#43210f;--pink:#ffb3c7;--f:"Nunito",ui-rounded,system-ui,sans-serif}
+body{color-scheme:light;margin:0;background:var(--pink);color:var(--ink);font:600 17px/1.45 var(--f);overflow-x:clip}
+a{color:inherit}
+header{background:#efd9c6}
+.bar{max-width:560px;margin:auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.bar b{font-weight:900;font-size:20px}
+.bar button{min-width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--ink);font:800 15px/1 var(--f);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:#fff}
+img{display:block;width:100%;max-width:560px;height:min(112vw,58vh);min-height:320px;margin:auto;object-fit:cover;object-position:50% 22%}
+main{max-width:560px;margin:auto;padding:26px 18px 34px}
+h1{font-size:clamp(34px,9.5vw,46px);line-height:1.05;font-weight:900;margin:0 0 18px;text-wrap:balance}
+dl{margin:0 0 22px;border-top:2px solid var(--ink)}
+dl div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:8px 0;border-bottom:2px solid var(--ink)}
+dt{font-weight:800}dd{margin:0;text-align:end}
+dd a{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+#price s,#price b,#price small{display:block;white-space:nowrap}#price s{font-size:17px}#price small{font-size:14px}
+#price b{line-height:1.15;font-size:28px;font-weight:900}
+h2{font-size:24px;line-height:1.15;font-weight:900;margin:0 0 8px;text-wrap:balance}
+p{margin:0}
+label{display:block;font-weight:800;margin-top:16px}
+select,textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font:600 17px/1.4 var(--f)}
+textarea{min-height:80px;resize:vertical}
+#tg{margin-top:22px}
+.hint{margin-top:12px;font-size:15px;overflow-wrap:anywhere;white-space:pre-line}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:12px 20px;border:2px solid var(--ink);border-radius:29px;font:800 18px/1.2 var(--f);text-decoration:none;text-align:center}
+.btn.main{background:var(--ink);color:#fff}
+.btn+.btn{margin-top:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><b>Meymo Kids</b><div role="group" aria-label="Til / Язык / Language"><button type="button" data-l="uz" aria-label="O‘zbekcha">UZ</button><button type="button" data-l="ru" aria-label="Русский">RU</button><button type="button" data-l="en" aria-label="English">EN</button></div></div>
+  <img src="toy.jpg" alt="Buqacha brelok / Брелок-бычок / Baby bull keychain" width="900" height="1291">
+</header>
+<main>
+  <h1 data-t="h1">Yumshoq buqacha brelok</h1>
+  <dl>
+    <div><dt data-t="price">Narxi</dt><dd id="price"></dd></div>
+  </dl>
+  <h2 data-t="ship">Manzilingizni yozing, qolgani bizdan</h2>
+  <p data-t="shipD">Yetkazib berish narxini jo‘natishdan oldin aytamiz. U alohida to‘lanadi.</p>
+  <label for="region"><span data-t="region">Viloyat yoki shahar</span><select id="region"></select></label>
+  <label for="place"><span data-t="place">Manzil yoki xarita havolasi</span><textarea id="place" rows="2" autocomplete="street-address"></textarea></label>
+  <a class="btn main" id="tg" data-t="order" target="_blank" rel="noopener" href="https://t.me/ozodxitoydan">Telegramda buyurtma berish</a>
+  <a class="btn" id="ig" data-t="dm" target="_blank" rel="noopener" href="https://ig.me/m/meymo.kids">Instagram Directga yozish</a>
+  <p class="hint" id="hint" role="status"></p>
+</main>
+<script>
+{
+// ---- Shop details. Leave a value empty and visitors get a one-tap question instead. ----
+const SHOP={
+  telegram:'ozodxitoydan',            // where orders arrive
+  price:{uz:'59 999 so‘m',ru:'59 999 сум',en:'59,999 soʻm'},   // what the buyer pays now
+  old:{uz:'99 000 so‘m',ru:'99 000 сум',en:'99,000 soʻm'},     // crossed out; '' in all three hides it
+  usd:'$4.90',                        // 59 999 / 12 253.71 (cbu.uz, 29.12.2026); update when the rate moves
+};
+const D={
+uz:{was:'Eski narxi',ask:'Narxini so‘rash',mPrice:'Assalomu alaykum! Buqacha brelok qancha turadi?',want:'Assalomu alaykum! Buqacha brelok buyurtma qilmoqchiman.',pick:'Tanlang',to:'Yetkazish manzili',hint:'Instagramni tanlasangiz, buyurtma matni nusxalanadi. Uni chatga joylang.',ok:'Matn nusxalandi. Uni Instagram chatiga joylang.',no:'Bu matnni nusxalab, Instagram chatiga joylang:',
+ R:['Toshkent shahri','Toshkent viloyati','Andijon','Buxoro','Farg‘ona','Jizzax','Namangan','Navoiy','Qashqadaryo','Qoraqalpog‘iston','Samarqand','Sirdaryo','Surxondaryo','Xorazm','Boshqa davlat']},
+ru:{h1:'Мягкий брелок-бычок',price:'Цена',was:'Старая цена',order:'Заказать в Telegram',dm:'Написать в Instagram Direct',ship:'Напишите адрес, остальное за нами',shipD:'Стоимость доставки скажем до отправки. Она оплачивается отдельно.',region:'Область или город',place:'Адрес или ссылка на карту',ask:'Узнать цену',mPrice:'Здравствуйте! Сколько стоит брелок-бычок?',want:'Здравствуйте! Хочу заказать брелок-бычка.',pick:'Выберите',to:'Адрес доставки',hint:'Если выберете Instagram, текст заказа скопируется. Вставьте его в чат.',ok:'Текст скопирован. Вставьте его в чат Instagram.',no:'Скопируйте этот текст и вставьте в чат Instagram:',
+ R:['город Ташкент','Ташкентская область','Андижан','Бухара','Фергана','Джизак','Наманган','Навои','Кашкадарья','Каракалпакстан','Самарканд','Сырдарья','Сурхандарья','Хорезм','Другая страна']},
+en:{h1:'Soft baby bull keychain',price:'Price',was:'Old price',order:'Order on Telegram',dm:'Message on Instagram',ship:'Tell us where, we’ll do the rest',shipD:'We’ll tell you the delivery cost before we send it. It is paid separately.',region:'Region or city',place:'Address or map link',ask:'Ask the price',mPrice:'Hello! How much is the baby bull keychain?',want:'Hello! I would like to order the baby bull keychain.',pick:'Choose',to:'Delivery address',hint:'If you choose Instagram, your order text is copied. Paste it in the chat.',ok:'Text copied. Paste it in the Instagram chat.',no:'Copy this text and paste it in the Instagram chat:',
+ R:['Tashkent city','Tashkent region','Andijan','Bukhara','Fergana','Jizzakh','Namangan','Navoi','Kashkadarya','Karakalpakstan','Samarkand','Syrdarya','Surkhandarya','Khorezm','Another country']}
+};
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
+all('[data-t]').forEach(e=>D.uz[e.dataset.t]=e.textContent);
+const tg=m=>'https://t.me/'+SHOP.telegram+'?text='+encodeURIComponent(m);
+const a=(href,txt)=>`<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
+let L='uz';
+const order=()=>{const t=D[L],where=[t.R[$('region').value],$('place').value.trim()].filter(Boolean).join(', ');
+  return t.want+(where?'\n'+t.to+': '+where:'')};
+const paint=()=>{$('tg').href=tg(order());$('hint').textContent=D[L].hint};
+const copy=async m=>{const x=document.createElement('textarea');x.value=m;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}x.remove();
+  if(!ok)try{await navigator.clipboard.writeText(m);ok=true}catch{}return ok};
+const set=(l,save)=>{const t=D[l],keep=$('region').value;L=l;document.documentElement.lang=l;
+  all('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  $('price').innerHTML=SHOP.price[l]?(SHOP.old[l]?`<s aria-label="${t.was}: ${SHOP.old[l]}">${SHOP.old[l]}</s>`:'')+`<b>${SHOP.price[l]}</b>`+(SHOP.usd?`<small>(≈ ${SHOP.usd})</small>`:''):a(tg(t.mPrice),t.ask);
+  $('region').innerHTML=`<option value="">${t.pick}</option>`+t.R.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('region').value=keep;paint();
+  all('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  if(save)try{localStorage.setItem('lang',l)}catch{}};
+const pick=()=>{const q=new URLSearchParams(location.search).get('lang');if(D[q])return q;
+  let s;try{s=localStorage.getItem('lang')}catch{}if(D[s])return s;
+  for(const x of navigator.languages||[navigator.language||'']){const c=x.slice(0,2).toLowerCase();
+    if(D[c])return c;if(['kk','ky','tg','tk','be'].includes(c))return 'ru'}
+  return 'en'};
+all('[data-l]').forEach(b=>b.onclick=()=>set(b.dataset.l,true));
+for(const i of ['region','place'])$(i).addEventListener('input',paint);
+$('ig').addEventListener('click',()=>{const m=order();copy(m).then(ok=>$('hint').textContent=ok?D[L].ok:D[L].no+'\n'+m)});
+set(pick());
+const fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap';document.head.append(fl);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
